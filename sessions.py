@@ -1,4 +1,11 @@
 def add_session(sessions, movies, halls):
+    if not movies:
+        print("Фильмов пока нет. Сначала добавьте фильм.")
+        return
+    if not halls:
+        print("Залов пока нет. Сначала добавьте зал.")
+        return
+
     print("Доступные фильмы:")
     for movie in movies:
         print("ID:", movie["id"], "| Название:", movie["title"])
@@ -38,7 +45,14 @@ def add_session(sessions, movies, halls):
         return
 
     date = input("Введите дату (ГГГГ-ММ-ДД): ").strip()
+    if not date:
+        print("Дата не должна быть пустой.")
+        return
+
     time = input("Введите время (ЧЧ:ММ): ").strip()
+    if not time:
+        print("Время не должно быть пустым.")
+        return
 
     session_id = 1
     for session in sessions:

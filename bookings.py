@@ -82,4 +82,21 @@ def show_bookings(bookings, sessions):
 
 
 def cancel_booking(bookings):
-    pass
+    if not bookings:
+        print("Список бронирований пуст, отменять нечего.")
+        return
+
+    try:
+        booking_id = int(input("Введите ID бронирования для отмены: "))
+    except ValueError:
+        print("Ошибка: ID бронирования должен быть числом.")
+        return
+
+    for i, b in enumerate(bookings):
+        if b["id"] == booking_id:
+            removed = bookings.pop(i)
+            print(f"Бронирование ID {removed['id']} для клиента {removed['customer_name']} отменено.")
+            return
+
+    print("Ошибка: бронирование с таким ID не найдено.")
+

@@ -36,3 +36,25 @@ def show_halls(halls):
     for h in halls:
         total_seats = h["rows"] * h["seats_per_row"]
         print(f"ID: {h['id']} | Название: {h['name']} | Рядов: {h['rows']} | Мест в ряду: {h['seats_per_row']} (Всего: {total_seats})")
+
+
+
+
+def delete_hall(halls):
+    if not halls:
+        print("Список кинозалов пуст, удалять нечего.")
+        return
+
+    try:
+        hall_id = int(input("Введите ID зала для удаления: "))
+    except ValueError:
+        print("Ошибка: ID зала должен быть числом.")
+        return
+
+    for i, h in enumerate(halls):
+        if h["id"] == hall_id:
+            removed = halls.pop(i)
+            print(f"Зал '{removed['name']}' (ID: {removed['id']}) удалён.")
+            return
+
+    print("Ошибка: зал с таким ID не найден.")

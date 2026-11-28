@@ -65,9 +65,20 @@ def add_booking(bookings, sessions, halls):
     bookings.append(booking)
     print(f"Бронирование успешно создано! ID брони: {new_id}")
 
-
 def show_bookings(bookings, sessions):
-    pass
+    if not bookings:
+        print("Список бронирований пуст.")
+        return
+
+    print("\n--- Список бронирований ---")
+    for b in bookings:
+        session_info = f"Сеанс ID {b['session_id']}"
+        for s in sessions:
+            if s["id"] == b["session_id"]:
+                session_info = f"Сеанс ID {s['id']} ({s['date']} {s['time']}, Зал {s['hall_id']})"
+                break
+        print(f"Бронь ID: {b['id']} | {session_info} | Клиент: {b['customer_name']} | Ряд: {b['row']}, Место: {b['seat']}")
+
 
 
 def cancel_booking(bookings):

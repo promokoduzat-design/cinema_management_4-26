@@ -1,102 +1,126 @@
+# Разработчик №4 — Касым (kasymlightman)
+
+
 def add_booking(bookings, sessions, halls):
     if not sessions:
-        print("Нет доступных сеансов для бронирования.")
+        print("Сеансов пока нет.")
         return
 
-    print("\n--- Доступные сеансы ---")
-    for s in sessions:
-        print(f"ID: {s['id']} | Фильм ID: {s['movie_id']} | Зал ID: {s['hall_id']} | Дата: {s['date']} | Время: {s['time']}")
+    for session in sessions:
+        print("ID:", session["id"], "| Фильм ID:", session["movie_id"],
+              "| Зал ID:", session["hall_id"],
+              "| Дата:", session["date"], "| Время:", session["time"])
 
+    session_id = input("Введите ID сеанса: ").strip()
+    if not session_id.isdecimal():
+        print("Неверный ID сеанса.")
+        return
     try:
-        session_id = int(input("Введите ID сеанса: "))
+        session_id = int(session_id)
     except ValueError:
-        print("Ошибка: ID сеанса должен быть числом.")
+        print("Неверный ID сеанса.")
         return
 
     selected_session = None
-    for s in sessions:
-        if s["id"] == session_id:
-            selected_session = s
+    for session in sessions:
+        if session["id"] == session_id:
+            selected_session = session
             break
-
     if selected_session is None:
-        print("Ошибка: сеанс с таким ID не найден.")
+        print("Сеанс не найден.")
         return
 
-    hall = None
-    for h in halls:
-        if h["id"] == selected_session["hall_id"]:
-            hall = h
+    selected_hall = None
+    for hall in halls:
+        if hall["id"] == selected_session["hall_id"]:
+            selected_hall = hall
             break
-
-    if hall is None:
-        print("Ошибка: зал для этого сеанса не найден.")
+    if selected_hall is None:
+        print("Зал сеанса не найден.")
         return
 
     customer_name = input("Введите имя клиента: ").strip()
     if not customer_name:
-        print("Ошибка: имя клиента не может быть пустым.")
+        print("Имя клиента не должно быть пустым.")
         return
 
+    row = input("Введите номер ряда: ").strip()
+    if not row.isdecimal():
+        print("Неверный номер ряда.")
+        return
     try:
-        row = int(input(f"Введите номер ряда (1-{hall['rows']}): "))
-        seat = int(input(f"Введите номер места (1-{hall['seats_per_row']}): "))
+        row = int(row)
     except ValueError:
-        print("Ошибка: номер ряда и места должны быть числами.")
+        print("Неверный номер ряда.")
+        return
+    if row < 1 or row > selected_hall["rows"]:
+        print("Номер ряда вне пределов зала.")
         return
 
-    if row < 1 or row > hall["rows"] or seat < 1 or seat > hall["seats_per_row"]:
-        print(f"Ошибка: такого места нет в зале (рядов: {hall['rows']}, мест в ряду: {hall['seats_per_row']}).")
+    seat = input("Введите номер места: ").strip()
+    if not seat.isdecimal():
+        print("Неверный номер места.")
+        return
+    try:
+        seat = int(seat)
+    except ValueError:
+        print("Неверный номер места.")
+        return
+    if seat < 1 or seat > selected_hall["seats_per_row"]:
+        print("Номер места вне пределов зала.")
         return
 
-    for b in bookings:
-        if b["session_id"] == session_id and b["row"] == row and b["seat"] == seat:
-            print("Ошибка: это место уже забронировано на данный сеанс.")
+    for booking in bookings:
+        if (booking["session_id"] == session_id
+                and booking["row"] == row and booking["seat"] == seat):
+            print("Это место уже забронировано на выбранный сеанс.")
             return
 
-    new_id = max([b["id"] for b in bookings], default=0) + 1
-    booking = {
-        "id": new_id,
+    booking_id = 1
+    for booking in bookings:
+        if booking["id"] >= booking_id:
+            booking_id = booking["id"] + 1
+
+    bookings.append({
+        "id": booking_id,
         "session_id": session_id,
         "customer_name": customer_name,
         "row": row,
         "seat": seat
-    }
-    bookings.append(booking)
-    print(f"Бронирование успешно создано! ID брони: {new_id}")
+    })
+    print("Бронирование добавлено. ID:", booking_id)
+
 
 def show_bookings(bookings, sessions):
     if not bookings:
-        print("Список бронирований пуст.")
+        print("Бронирований пока нет.")
         return
 
-    print("\n--- Список бронирований ---")
-    for b in bookings:
-        session_info = f"Сеанс ID {b['session_id']}"
-        for s in sessions:
-            if s["id"] == b["session_id"]:
-                session_info = f"Сеанс ID {s['id']} ({s['date']} {s['time']}, Зал {s['hall_id']})"
+    for booking in bookings:
+        print("ID бронирования:", booking["id"],
+              "| ID сеанса:", booking["session_id"],
+              "| Клиент:", booking["customer_name"],
+              "| Ряд:", booking["row"], "| Место:", booking["seat"])
+        for session in sessions:
+            if session["id"] == booking["session_id"]:
+                print("Дата:", session["date"], "| Время:", session["time"])
                 break
-        print(f"Бронь ID: {b['id']} | {session_info} | Клиент: {b['customer_name']} | Ряд: {b['row']}, Место: {b['seat']}")
-
 
 
 def cancel_booking(bookings):
-    if not bookings:
-        print("Список бронирований пуст, отменять нечего.")
+    booking_id = input("Введите ID бронирования: ").strip()
+    if not booking_id.isdecimal():
+        print("Неверный ID бронирования.")
         return
-
     try:
-        booking_id = int(input("Введите ID бронирования для отмены: "))
+        booking_id = int(booking_id)
     except ValueError:
-        print("Ошибка: ID бронирования должен быть числом.")
+        print("Неверный ID бронирования.")
         return
 
-    for i, b in enumerate(bookings):
-        if b["id"] == booking_id:
-            removed = bookings.pop(i)
-            print(f"Бронирование ID {removed['id']} для клиента {removed['customer_name']} отменено.")
+    for booking in bookings:
+        if booking["id"] == booking_id:
+            bookings.remove(booking)
+            print("Бронирование отменено.")
             return
-
-    print("Ошибка: бронирование с таким ID не найдено.")
-
+    print("Бронирование не найдено.")

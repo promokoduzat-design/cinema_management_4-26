@@ -56,4 +56,23 @@ def add_session(sessions, movies, halls):
 
 
 def show_sessions(sessions, movies, halls):
-    pass
+    if not sessions:
+        print("Сеансов пока нет.")
+        return
+
+    for session in sessions:
+        movie_title = "Фильм не найден"
+        for movie in movies:
+            if movie["id"] == session["movie_id"]:
+                movie_title = movie["title"]
+                break
+
+        hall_name = "Зал не найден"
+        for hall in halls:
+            if hall["id"] == session["hall_id"]:
+                hall_name = hall["name"]
+                break
+
+        print("ID:", session["id"], "| Фильм:", movie_title,
+              "| Зал:", hall_name, "| Дата:", session["date"],
+              "| Время:", session["time"])

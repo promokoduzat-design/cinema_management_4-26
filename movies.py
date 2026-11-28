@@ -32,7 +32,14 @@ def add_movie(movies):
 
 
 def show_movies(movies):
-    pass
+    if not movies:
+        print("Список фильмов пуст.")
+        return
+
+    print("\n--- Список фильмов ---")
+    for m in movies:
+        print(f"ID: {m['id']} | Название: {m['title']} | Жанр: {m['genre']} | Длительность: {m['duration']} мин.")
+
 
 
 def delete_movie(movies):

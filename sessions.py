@@ -18,7 +18,11 @@ def add_session(sessions, movies, halls):
     if not movie_id.isdecimal():
         print("Неверный ID фильма.")
         return
-    movie_id = int(movie_id)
+    try:
+        movie_id = int(movie_id)
+    except ValueError:
+        print("Неверный ID фильма.")
+        return
 
     selected_movie = None
     for movie in movies:
@@ -33,7 +37,11 @@ def add_session(sessions, movies, halls):
     if not hall_id.isdecimal():
         print("Неверный ID зала.")
         return
-    hall_id = int(hall_id)
+    try:
+        hall_id = int(hall_id)
+    except ValueError:
+        print("Неверный ID зала.")
+        return
 
     selected_hall = None
     for hall in halls:

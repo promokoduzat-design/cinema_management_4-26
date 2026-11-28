@@ -43,4 +43,21 @@ def show_movies(movies):
 
 
 def delete_movie(movies):
-    pass
+    if not movies:
+        print("Список фильмов пуст, удалять нечего.")
+        return
+
+    try:
+        movie_id = int(input("Введите ID фильма для удаления: "))
+    except ValueError:
+        print("Ошибка: ID фильма должен быть числом.")
+        return
+
+    for i, m in enumerate(movies):
+        if m["id"] == movie_id:
+            removed = movies.pop(i)
+            print(f"Фильм '{removed['title']}' (ID: {removed['id']}) удалён.")
+            return
+
+    print("Ошибка: фильм с таким ID не найден.")
+
